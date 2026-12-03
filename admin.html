@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>IT Hub | Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script defer src="admin.js"></script>
+</head>
+
+<body class="admin-body">
+    <header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">IT</span><span>IT
+                <b>HUB</b><small>Admin Console</small></span></a>
+        <div class="top-actions"><a class="btn btn-ghost" href="index.html">الموقع الرئيسي</a><button
+                class="btn btn-ghost" id="adminLogout">خروج</button></div>
+    </header>
+    <main class="admin-main">
+        <aside class="admin-side"><span class="eyebrow">CONTROL CENTER</span>
+            <h2>لوحة الإدارة</h2><button class="side-link active" data-panel="overview">نظرة عامة</button><button
+                class="side-link" data-panel="applications">طلبات الانضمام <b id="pendingCount">0</b></button><button
+                class="side-link" data-panel="students">الطلاب</button><button class="side-link"
+                data-panel="reports">البلاغات</button><button class="side-link" data-panel="logs">سجل القرارات</button>
+        </aside>
+        <section class="admin-content">
+            <div id="adminMessage" class="message hidden"></div>
+            <div class="admin-panel" id="panel-overview"><span class="eyebrow">OVERVIEW</span>
+                <h1>ملخص المنصة</h1>
+                <div class="admin-stats">
+                    <article><span>طلبات معلقة</span><strong id="statPending">—</strong></article>
+                    <article><span>طلاب معتمدون</span><strong id="statStudents">—</strong></article>
+                    <article><span>بلاغات مفتوحة</span><strong id="statReports">—</strong></article>
+                    <article><span>محتوى منشور</span><strong id="statPosts">—</strong></article>
+                </div>
+                <p class="muted">راجع طلبات الانضمام والبلاغات، وسجّل كل قرار إداري من هذه اللوحة.</p>
+            </div>
+            <div class="admin-panel hidden" id="panel-applications"><span class="eyebrow">MEMBERSHIP</span>
+                <h1>طلبات الانضمام</h1>
+                <div id="applicationsTable" class="table-wrap"></div>
+            </div>
+            <div class="admin-panel hidden" id="panel-students"><span class="eyebrow">COMMUNITY</span>
+                <h1>الطلاب المعتمدون</h1>
+                <div id="studentsTable" class="table-wrap"></div>
+            </div>
+            <div class="admin-panel hidden" id="panel-reports"><span class="eyebrow">SAFETY & MODERATION</span>
+                <h1>البلاغات</h1>
+                <div id="reportsTable" class="table-wrap"></div>
+            </div>
+            <div class="admin-panel hidden" id="panel-logs"><span class="eyebrow">AUDIT TRAIL</span>
+                <h1>سجل القرارات</h1>
+                <div id="logsTable" class="table-wrap"></div>
+            </div>
+        </section>
+    </main>
+    <div class="modal hidden" id="adminLogin"><div class="modal-card small-card"><h2>دخول الإدارة</h2>
+        <form id="adminLoginForm"><label>البريد الإلكتروني<input type="email" id="adminEmail" required autocomplete="email"></label><label>كلمة المرور<input type="password" id="adminPassword" required autocomplete="current-password"></label><button class="btn btn-primary full">دخول</button></form>
+        <div id="adminLoginMsg" class="message error hidden"></div></div></div>
+    <div class="toast hidden" id="toast"></div>
+</body>
+
+</html>

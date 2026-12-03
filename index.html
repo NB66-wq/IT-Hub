@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="منصة طلاب كلية تقنية المعلومات - جامعة المستقبل">
+  <title>IT Hub | جامعة المستقبل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">IT</span><span>IT <b>HUB</b><small>Future
+          University</small></span></a>
+    <nav><a href="#home">الرئيسية</a><a href="#community">المجتمع</a><a href="#projects">المشاريع</a><a
+        href="#ideas">الأفكار</a></nav>
+    <div class="top-actions"><button class="btn btn-ghost" id="langBtn">EN</button><button class="btn btn-primary"
+        id="openAuth">دخول / تسجيل</button><button class="btn btn-ghost hidden" id="logoutBtn">خروج</button></div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="hero-logo" role="img" aria-label="شعار جامعة المستقبل"></div>
+        <h1>جامعة المستقبل<small>Future University</small></h1>
+        <span class="hero-sub">كلية تقنية المعلومات · Faculty of Information Technology</span>
+        <p>معاً.. نصنع مستقبلاً رقمياً أفضل. مساحة لطلاب الكلية لمشاركة المشاريع والأفكار والأسئلة والتعاون في التعلم.
+        </p>
+        <div class="hero-actions"><button class="btn btn-primary" id="heroJoin">ابدأ رحلتك الأكاديمية</button><a
+            class="btn btn-outline" href="#community">تعرف على المنصة</a></div>
+        <div class="hero-note"><span class="pulse"></span> الدخول متاح للطلاب بعد مراجعة طلب التسجيل</div>
+      </div>
+      <div class="hero-art"><img src="hero.jpg" alt="مبنى جامعة المستقبل وتقنيات الحوسبة"></div>
+    </section>
+
+    <nav class="quick" aria-label="روابط سريعة">
+      <a href="#home" onclick="document.getElementById('openAuth').click()"><i>✎</i>التسجيل الإلكتروني</a>
+      <a href="#projects"><i>&lt;/&gt;</i>المشاريع الطلابية</a>
+      <a href="#ideas"><i>✦</i>مختبر الأفكار</a>
+      <a href="#discussions"><i>؟</i>الأسئلة والنقاشات</a>
+      <a href="#resources"><i>☎</i>الدعم والانضمام</a>
+    </nav>
+
+    <section class="welcome">
+      <div class="values">
+        <div><i>★</i>فرص واسعة للتطوير</div>
+        <div><i>💡</i>بيئة محفزة على الابتكار</div>
+        <div><i>🎓</i>تعليم متميز</div>
+        <div><i>⌘</i>تعاون وعمل جماعي</div>
+      </div>
+      <div>
+        <h2>مرحباً بكم في <em>جامعة المستقبل</em></h2>
+        <p>جامعة حديثة بطموح كبير، تهدف إلى إعداد جيل مبدع ومؤهل في مختلف المجالات، مع التركيز على التكنولوجيا
+          والابتكار.</p>
+      </div>
+      <img src="students.jpg" alt="طلاب يعملون معاً على حاسوب محمول">
+    </section>
+
+    <section class="section" id="community">
+      <div class="section-head">
+        <div><span class="eyebrow">THE COMMUNITY</span>
+          <h2>مساحة واحدة لكل اهتماماتك</h2>
+          <p>تصفح المحتوى وشارك عندما يتم اعتماد حسابك.</p>
+        </div><span class="section-icon">✳</span>
+      </div>
+      <div class="feature-grid">
+        <article class="feature"><span class="feature-icon">⌘</span>
+          <h3>المشاريع</h3>
+          <p>اعرض مشاريعك التقنية، وشارك تفاصيل التنفيذ والتقنيات المستخدمة.</p><a href="#projects">استكشف المشاريع
+            ←</a>
+        </article>
+        <article class="feature"><span class="feature-icon">✦</span>
+          <h3>الأفكار</h3>
+          <p>شارك فكرة مشروع أو مبادرة، وابحث عن زملاء للتعاون.</p><a href="#ideas">اكتشف الأفكار ←</a>
+        </article>
+        <article class="feature"><span class="feature-icon">？</span>
+          <h3>النقاشات والأسئلة</h3>
+          <p>اطرح سؤالاً، أضف إجابة، وساعد زملاءك في التعلم.</p><a href="#discussions">شارك في النقاش ←</a>
+        </article>
+        <article class="feature"><span class="feature-icon">♧</span>
+          <h3>المجموعات والموارد</h3>
+          <p>نقطة بداية لتنظيم مجموعات الدراسة ومشاركة المصادر المفيدة.</p><a href="#resources">قريباً / استكشف ←</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section feed-section" id="projects">
+      <div class="section-head">
+        <div><span class="eyebrow">SHOWCASE</span>
+          <h2>مشاريع الطلاب</h2>
+          <p>أعمال وتجارب تقنية من مجتمعنا.</p>
+        </div><button class="btn btn-primary require-auth" data-kind="project">+ أضف مشروعاً</button>
+      </div>
+      <div id="projectFeed" class="feed-grid">
+        <div class="empty">سيتم عرض المشاريع المنشورة هنا بعد ربط قاعدة البيانات.</div>
+      </div>
+    </section>
+
+    <section class="section feed-section" id="ideas">
+      <div class="section-head">
+        <div><span class="eyebrow">IDEA LAB</span>
+          <h2>مختبر الأفكار</h2>
+          <p>كل مشروع عظيم يبدأ بفكرة.</p>
+        </div><button class="btn btn-primary require-auth" data-kind="idea">+ شارك فكرة</button>
+      </div>
+      <div id="ideaFeed" class="feed-grid">
+        <div class="empty">شارك أفكارك بعد اعتماد حسابك.</div>
+      </div>
+    </section>
+
+    <section class="section discussion" id="discussions">
+      <div class="section-head">
+        <div><span class="eyebrow">DISCUSS & LEARN</span>
+          <h2>الأسئلة والنقاشات</h2>
+          <p>اسأل، أجب، وتبادل المعرفة مع زملائك.</p>
+        </div><button class="btn btn-primary require-auth" data-kind="question">+ اطرح سؤالاً</button>
+      </div>
+      <div id="discussionFeed" class="discussion-list">
+        <div class="empty">لا توجد نقاشات معروضة حالياً.</div>
+      </div>
+    </section>
+
+    <section class="join-banner" id="resources">
+      <div><span class="eyebrow">YOUR COMMUNITY STARTS HERE</span>
+        <h2>معاً نتعلم. معاً نبني.</h2>
+        <p>قدّم طلب الانضمام وابدأ مشاركة رحلتك التقنية.</p>
+      </div><button class="btn btn-light" id="bannerJoin">قدّم طلب الانضمام <span>←</span></button>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">IT</span><span>IT <b>HUB</b><small>Future
+          University</small></span></a>
+    <p>منصة طلاب كلية تقنية المعلومات – جامعة المستقبل</p><span>Learn · Build · Grow</span>
+  </footer>
+
+  <div class="modal hidden" id="authModal">
+    <div class="modal-card"><button class="close" data-close="authModal">×</button>
+      <div class="modal-heading"><span class="eyebrow">WELCOME TO IT HUB</span>
+        <h2 id="authTitle">تسجيل الدخول</h2>
+        <p id="authHint">ادخل إلى حسابك المعتمد.</p>
+      </div>
+      <div class="tabs"><button class="tab active" data-auth-tab="login">دخول</button><button class="tab"
+          data-auth-tab="register">طلب انضمام</button></div>
+      <form id="loginForm"><label>البريد الإلكتروني<input type="email" id="loginEmail" required
+            autocomplete="email"></label><label>كلمة المرور<input type="password" id="loginPassword" required
+            autocomplete="current-password"></label><button class="btn btn-primary full">دخول</button></form>
+      <form id="registerForm" class="hidden"><label>الاسم الكامل<input id="regName" required maxlength="100"></label>
+        <div class="two-col"><label>الرقم الجامعي<input id="regIndex" required
+              maxlength="40"></label><label>الدفعة<input id="regBatch" placeholder="مثال: 23 / 24" required></label>
+        </div>
+        <div class="two-col"><label>الفصل الدراسي<input id="regSemester" placeholder="مثال: 3"
+              required></label><label>البرنامج<select id="regProgram" required>
+              <option value="">اختر البرنامج</option>
+              <option>B.Sc. Information Technology</option>
+              <option>B.Sc. Knowledge Management</option>
+              <option>B.Sc. Knowledge Engineering</option>
+              <option>Diploma of Information Technology</option>
+              <option>Diploma of Information Technology with Business</option>
+              <option>Diploma of Website Design</option>
+              <option>Diploma of E-Commerce</option>
+            </select></label></div><label>البريد الإلكتروني<input type="email" id="regEmail"
+            required></label><label>كلمة المرور<input type="password" id="regPassword" minlength="8" required><small>8
+            أحرف على الأقل.</small></label><button class="btn btn-primary full">إرسال طلب الانضمام</button>
+        <p class="form-note">لن تتمكن من دخول المنصة إلا بعد مراجعة طلبك واعتماده من الإدارة.</p>
+      </form>
+      <div id="authMessage" class="message hidden"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="postModal">
+    <div class="modal-card"><button class="close" data-close="postModal">×</button>
+      <div class="modal-heading"><span class="eyebrow">SHARE WITH COMMUNITY</span>
+        <h2 id="postModalTitle">إضافة محتوى</h2>
+      </div>
+      <form id="postForm"><input type="hidden" id="postKind"><label>العنوان<input id="postTitle" maxlength="160"
+            required></label><label>التفاصيل<textarea id="postBody" rows="5" maxlength="5000"
+            required></textarea></label><label>التقنيات / الوسوم <small>(اختياري)</small><input id="postTags"
+            placeholder="HTML, Python, Networking"></label><label id="linkLabel">رابط المشروع
+          <small>(اختياري)</small><input id="postLink" type="url" placeholder="https://..."></label><button
+          class="btn btn-primary full">نشر المحتوى</button></form>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="reportModal">
+    <div class="modal-card small-card"><button class="close" data-close="reportModal">×</button>
+      <h2>الإبلاغ عن محتوى</h2>
+      <form id="reportForm"><input type="hidden" id="reportPostId"><label>سبب البلاغ<select id="reportReason" required>
+            <option value="">اختر السبب</option>
+            <option>محتوى غير مناسب</option>
+            <option>إساءة أو تنمر</option>
+            <option>معلومات مضللة</option>
+            <option>إعلان مزعج أو محتوى مكرر</option>
+            <option>سبب آخر</option>
+          </select></label><label>تفاصيل إضافية<textarea id="reportDetails" rows="3"></textarea></label><button
+          class="btn btn-primary full">إرسال البلاغ</button></form>
+    </div>
+  </div>
+  <div class="toast hidden" id="toast"></div>
+</body>
+
+</html>
